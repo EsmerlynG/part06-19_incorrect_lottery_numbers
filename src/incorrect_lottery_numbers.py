@@ -8,16 +8,13 @@ def filter_lot_num(lot_num: str):
     except ValueError:
         return False
     
-    if len(num_list) != 7:
+    if len(set(num_list)) != 7:
         return False
     
     for num in num_list:
         if num > 39 or num < 1:
             return False
         
-        appeard = num_list.count(num)
-        if appeard > 1:
-            return False
     
     return True
     
@@ -27,11 +24,15 @@ def filter_lot_num(lot_num: str):
 def filter_weeks(week: str):
     parts = week.split()
     week_num = parts[1]
+
+    if len(parts) != 2 or parts[0] != "week":
+        return False
     
     try:
         if int(week_num):
             return True
-    except:
+        
+    except ValueError:
         return False
 
 
@@ -48,8 +49,9 @@ def filter_incorrect():
                 if filter_weeks(week) and filter_lot_num(lot_num):
                     correct[week] = lot_num
         
-    except:
+    except FileNotFoundError:
         print("Issue reading lottery_numbers.csv")
+    
 
     
     try:
@@ -57,10 +59,17 @@ def filter_incorrect():
             for week, lot_num in correct.items():
                 cf.write(f"{week};{lot_num}\n")
 
-    except:
+    except FileNotFoundError:
         print("Problem writing file")
     
 
 if __name__ == "__main__":
     filter_incorrect()
+
+    """
+    Improve data lose issue in the case of duplicate weeks,
+    Improve week filtering, check if weeks follows the designated pattern week x, 
+    so length of 2 and begins with string week
+    Improve error handling, mention specific errors
+    """
 

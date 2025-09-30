@@ -15,10 +15,7 @@ def filter_lot_num(lot_num: str):
         if num > 39 or num < 1:
             return False
         
-    
     return True
-    
-
 
 
 def filter_weeks(week: str):
@@ -44,7 +41,6 @@ def filter_incorrect():
                 parts = line.strip().split(";")
                 week = parts[0]
                 lot_num = parts[1]
-
                 
                 if filter_weeks(week) and filter_lot_num(lot_num):
                     correct[week] = lot_num
@@ -52,7 +48,6 @@ def filter_incorrect():
     except FileNotFoundError:
         print("Issue reading lottery_numbers.csv")
     
-
     
     try:
         with open("correct_numbers.csv", "w") as cf:
@@ -65,11 +60,4 @@ def filter_incorrect():
 
 if __name__ == "__main__":
     filter_incorrect()
-
-    """
-    Improve data lose issue in the case of duplicate weeks,
-    Improve week filtering, check if weeks follows the designated pattern week x, 
-    so length of 2 and begins with string week
-    Improve error handling, mention specific errors
-    """
 
